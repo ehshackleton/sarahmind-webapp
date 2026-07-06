@@ -17,3 +17,5 @@ seed_users.each do |attrs|
 end
 
 Rails.logger.info { "Semillas de usuarios listas (contraseña por defecto en desarrollo: revisa SEED_USER_PASSWORD / .env)." }
+
+load Rails.root.join("db/seeds/public_content.rb")

@@ -33,7 +33,7 @@ module ApplicationHelper
     if request.path.start_with?("/portal")
       "#{base} max-w-6xl"
     else
-      "#{base} max-w-5xl"
+      "#{base} max-w-6xl"
     end
   end
 

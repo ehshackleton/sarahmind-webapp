@@ -1,0 +1,6 @@
+<% content_for :title, @resource.name %>
+<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm">
+  <h1 class="font-serif text-2xl font-semibold"><%= @resource.name %></h1>
+  <p class="mt-2 text-sm"><%= @resource.description %></p>
+  <%= link_to "Editar", edit_portal_help_resource_path(@resource), class: "mt-4 inline-block text-sarah-calm hover:underline" %>
+</section>

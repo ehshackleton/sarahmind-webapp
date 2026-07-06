@@ -1,29 +1,22 @@
-<% content_for :title, "Noticias y recursos — SarahMind" %>
+<% content_for :title, "Noticias | SarahMind" %>
+<% content_for :meta_description, "Noticias y materiales de interés sobre violencia de género, derechos y acceso a justicia." %>
+<% content_for :canonical, news_url %>
 
-<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm md:p-10">
-  <h1 class="font-serif text-3xl font-semibold text-sarah-ink">Noticias y recursos</h1>
-  <p class="mt-3 text-sarah-muted">
-    Información actualizada sobre violencia, legislación, estudios y recursos institucionales confiables.
-  </p>
+<%= render "shared/page_hero",
+  eyebrow: "Actualidad",
+  title: "Noticias",
+  lead: "Selección editorial de noticias, estudios y materiales de interés público vinculados a violencia de género, acceso a justicia, derechos y no discriminación. Cada publicación redirecciona a su fuente original." %>
 
-  <% if @articles.any? %>
-    <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      <% @articles.each do |article| %>
-        <article class="sarah-card-lift rounded-xl border border-sarah-border bg-sarah-surface/70 p-5 shadow-sm">
-          <p class="text-xs uppercase tracking-wide text-sarah-muted">
-            <%= article.published_at&.strftime("%d/%m/%Y") || "Sin fecha" %>
-          </p>
-          <h2 class="mt-2 text-lg font-semibold text-sarah-ink"><%= article.title %></h2>
-          <p class="mt-2 text-sm text-sarah-muted"><%= article.excerpt %></p>
-          <p class="mt-3 text-xs text-sarah-muted">Autor: <%= article.author.email %></p>
-          <%= render "article_share_buttons", article: article %>
-          <%= link_to "Leer artículo", news_article_path(article.slug), class: "mt-4 inline-flex text-sm font-medium text-sarah-calm hover:underline" %>
-        </article>
-      <% end %>
-    </div>
-  <% else %>
-    <p class="mt-6 text-sm text-sarah-muted">
-      Aún no hay artículos publicados. Vuelve pronto para ver novedades y recursos.
-    </p>
-  <% end %>
-</section>
+<% if @publications.any? %>
+  <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <% @publications.each_with_index do |publication, index| %>
+      <div class="sarah-reveal" data-controller="reveal" style="transition-delay: <%= index * 60 %>ms">
+        <%= render "public/external_publication_card", publication: publication %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <section class="sarah-glass-panel sarah-page-shell mt-8">
+    <p class="text-sm text-sarah-muted">Aún no hay noticias publicadas.</p>
+  </section>
+<% end %>

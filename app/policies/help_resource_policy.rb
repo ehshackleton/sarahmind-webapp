@@ -1,0 +1,2 @@
+class HelpResourcePolicy < BackofficeContentPolicy
+end

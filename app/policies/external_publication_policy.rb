@@ -1,0 +1,2 @@
+class ExternalPublicationPolicy < BackofficeContentPolicy
+end

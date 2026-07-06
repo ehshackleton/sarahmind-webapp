@@ -1,0 +1,51 @@
+about_page:
+  slug: quienes-somos
+  title: Quiénes somos
+  lead: Texto introductorio
+  sections:
+    - body: Somos un equipo profesional.
+  seo_title: Quiénes somos | SarahMind
+  seo_description: Conoce SarahMind
+  emergency_banner: false
+  status: published
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+
+treatments_page:
+  slug: tratamientos-acompanamiento
+  title: Tratamientos y acompañamiento
+  lead: Introducción
+  sections:
+    - body: Información orientativa.
+  emergency_banner: true
+  status: published
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+
+interventions_page:
+  slug: intervenciones-especificas
+  title: Tipos de intervención específica
+  lead: Intro
+  sections:
+    - body: Áreas de trabajo.
+  emergency_banner: true
+  status: published
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+
+published_privacy:
+  slug: privacidad
+  title: Política de privacidad
+  lead: Privacidad
+  sections:
+    - body: Texto legal.
+  status: published
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+  emergency_banner: false
+
+published_terms:
+  slug: terminos
+  title: Términos de uso
+  lead: Términos
+  sections:
+    - body: Texto legal.
+  status: published
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+  emergency_banner: false

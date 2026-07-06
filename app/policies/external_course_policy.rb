@@ -1,0 +1,2 @@
+class ExternalCoursePolicy < BackofficeContentPolicy
+end

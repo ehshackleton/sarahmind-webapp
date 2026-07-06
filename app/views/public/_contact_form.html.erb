@@ -1,0 +1,69 @@
+<%= form_with model: contact_message, url: contact_path, class: "mt-6 space-y-5 rounded-xl border border-sarah-border bg-sarah-surface/50 p-6" do |f| %>
+  <% if contact_message.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900" role="alert">
+      <p class="font-semibold">Revisa los campos del formulario:</p>
+      <ul class="mt-2 list-disc pl-5">
+        <% contact_message.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p class="text-sm text-amber-900 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+    No utilices este formulario para emergencias o situaciones de peligro inmediato.
+  </p>
+
+  <div class="hidden" aria-hidden="true">
+    <%= label_tag "contact_message_website", "Sitio web" %>
+    <%= text_field_tag "contact_message[website]", "", tabindex: "-1", autocomplete: "off" %>
+  </div>
+
+  <div>
+    <%= f.label :name, "Nombre o seudónimo (opcional)", class: "mb-1.5 block text-sm font-medium text-sarah-ink" %>
+    <%= f.text_field :name, maxlength: 100, class: "w-full rounded-xl border border-sarah-border bg-white px-3 py-2.5" %>
+  </div>
+
+  <div>
+    <%= f.label :email, "Correo electrónico", class: "mb-1.5 block text-sm font-medium text-sarah-ink" %>
+    <%= f.email_field :email, required: true, class: "w-full rounded-xl border border-sarah-border bg-white px-3 py-2.5" %>
+  </div>
+
+  <div>
+    <%= f.label :phone, "Teléfono (opcional)", class: "mb-1.5 block text-sm font-medium text-sarah-ink" %>
+    <%= f.telephone_field :phone, class: "w-full rounded-xl border border-sarah-border bg-white px-3 py-2.5" %>
+  </div>
+
+  <div>
+    <%= f.label :reason, "Motivo de contacto", class: "mb-1.5 block text-sm font-medium text-sarah-ink" %>
+    <%= f.select :reason,
+      ContactMessage::REASONS.map { |key, label| [label, key] },
+      { prompt: "Selecciona un motivo" },
+      required: true,
+      class: "w-full rounded-xl border border-sarah-border bg-white px-3 py-2.5" %>
+  </div>
+
+  <div>
+    <%= f.label :body, "Mensaje breve", class: "mb-1.5 block text-sm font-medium text-sarah-ink" %>
+    <%= f.text_area :body, rows: 5, maxlength: 1000, required: true,
+      placeholder: "Escribe tu consulta. No incluyas datos clínicos sensibles.",
+      class: "w-full rounded-xl border border-sarah-border bg-white px-3 py-2.5" %>
+    <p class="mt-1 text-xs text-sarah-muted">Máximo 1.000 caracteres. No incluyas antecedentes clínicos detallados.</p>
+  </div>
+
+  <div class="rounded-lg border border-sarah-border bg-white px-4 py-3 text-sm text-sarah-muted">
+    <p>
+      Antes de enviar, revisa nuestra
+      <%= link_to "Política de privacidad", privacy_path, class: "text-sarah-calm hover:underline" %>
+      y los
+      <%= link_to "Términos de uso", terms_path, class: "text-sarah-calm hover:underline" %>.
+    </p>
+    <label class="mt-3 flex items-start gap-2">
+      <%= f.check_box :privacy_consent, required: true, class: "mt-1 rounded border-sarah-border" %>
+      <span>Acepto el tratamiento de mis datos según la política de privacidad.</span>
+    </label>
+  </div>
+
+  <%= f.submit "Enviar mensaje",
+    class: "sarah-interactive-press rounded-full bg-sarah-calm px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-sarah-calm/90" %>
+<% end %>

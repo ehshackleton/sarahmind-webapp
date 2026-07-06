@@ -1,0 +1,33 @@
+<%= form_with(model: [ :portal, page ], class: "space-y-5") do |f| %>
+  <% if page.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+      <ul class="list-disc pl-5">
+        <% page.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <%= f.text_field :title, placeholder: "Título", class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+    <%= f.text_field :slug, placeholder: "slug-url", class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+  </div>
+  <%= f.text_area :lead, rows: 3, placeholder: "Introducción", class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+  <%= f.text_field :seo_title, placeholder: "SEO title", class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+  <%= f.text_field :seo_description, placeholder: "Meta description", class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+  <label class="flex items-center gap-2 text-sm">
+    <%= f.check_box :emergency_banner %>
+    Mostrar bloque de emergencia
+  </label>
+  <div>
+    <label class="mb-1 block text-sm font-medium">Secciones (JSON)</label>
+    <%= text_area_tag "editorial_page[sections_json]", page.sections.to_json, rows: 10, class: "w-full rounded-xl border border-sarah-border px-3 py-2.5 font-mono text-xs" %>
+    <p class="mt-1 text-xs text-sarah-muted">Array de objetos con keys: title, body, alert, note.</p>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2">
+    <%= f.select :status, EditorialPage.statuses.keys.map { |k| [k.humanize, k] }, {}, class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+    <%= f.datetime_field :published_at, class: "w-full rounded-xl border border-sarah-border px-3 py-2.5" %>
+  </div>
+  <%= f.submit class: "rounded-full bg-sarah-calm px-5 py-2.5 text-sm font-medium text-white" %>
+<% end %>

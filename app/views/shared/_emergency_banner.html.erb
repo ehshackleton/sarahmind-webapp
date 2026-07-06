@@ -1,0 +1,17 @@
+<section class="sarah-glass-panel relative overflow-hidden rounded-2xl border border-amber-200/70 bg-gradient-to-r from-amber-50/95 to-amber-50/70 p-6 shadow-sm md:p-7" aria-label="Ayuda urgente">
+  <div class="flex gap-4">
+    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+      </svg>
+    </div>
+    <div>
+      <h2 class="font-semibold text-amber-900"><%= local_assigns.fetch(:title, "Si estás en riesgo inmediato") %></h2>
+      <p class="mt-2 text-sm leading-relaxed text-amber-950/90 md:text-base">
+        Este sitio no atiende emergencias. Si existe riesgo inmediato, contacta los servicios de emergencia de tu país
+        o los canales oficiales disponibles. En Chile puedes contactar, por ejemplo, el
+        <span class="font-medium">Fono 1455</span> (orientación en violencia contra las mujeres).
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<section class="sarah-glass-panel sarah-page-shell relative overflow-hidden">
+  <div class="sarah-hero-blob pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-sarah-calm/10 blur-3xl" aria-hidden="true"></div>
+  <div class="sarah-hero-blob pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-sarah-accent/10 blur-3xl [animation-delay:2s]" aria-hidden="true"></div>
+
+  <div class="relative">
+    <% if local_assigns[:eyebrow].present? %>
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sarah-forest"><%= eyebrow %></p>
+    <% end %>
+    <h1 class="sarah-section-title <%= "mt-2" if local_assigns[:eyebrow].present? %>"><%= title %></h1>
+    <% if local_assigns[:lead].present? %>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-sarah-muted"><%= lead %></p>
+    <% end %>
+  </div>
+</section>

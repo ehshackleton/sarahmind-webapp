@@ -1,0 +1,5 @@
+<% content_for :title, @page&.seo_title || "Tratamientos y acompañamiento | SarahMind" %>
+<% content_for :meta_description, @page&.seo_description %>
+<% content_for :canonical, treatments_url %>
+
+<%= render "public/editorial_page", page: @page, cta_path: contact_path, cta_label: "Solicitar orientación" %>

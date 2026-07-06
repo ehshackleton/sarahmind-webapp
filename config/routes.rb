@@ -2,11 +2,20 @@ Rails.application.routes.draw do
   devise_for :users, skip: [ :registrations ], controllers: { sessions: "users/sessions" }
 
   get "quienes-somos", to: "public#about", as: :about
+  get "tratamientos-acompanamiento", to: "public#treatments", as: :treatments
+  get "intervenciones-especificas", to: "public#interventions", as: :interventions
   get "cursos", to: "public#courses", as: :courses
-  get "tips-ejercicios", to: "public#tips", as: :tips
-  get "noticias-recursos", to: "public#news", as: :news
-  get "noticias-recursos/:slug", to: "public#news_article", as: :news_article
+  get "noticias", to: "public#news", as: :news
+  get "recursos-ayuda", to: "public#help_resources", as: :help_resources
   get "contacto", to: "public#contact", as: :contact
+  post "contacto", to: "contact_messages#create"
+  get "privacidad", to: "public#privacy", as: :privacy
+  get "terminos", to: "public#terms", as: :terms
+  get "sitemap.xml", to: "sitemap#show", as: :sitemap, defaults: { format: :xml }
+
+  get "tips-ejercicios", to: redirect("/recursos-ayuda", status: 301)
+  get "noticias-recursos", to: redirect("/noticias", status: 301)
+  get "noticias-recursos/:slug", to: redirect("/noticias", status: 301)
 
   namespace :portal do
     resources :users, only: %i[index update]
@@ -17,6 +26,11 @@ Rails.application.routes.draw do
     end
     resources :therapy_sessions
     resources :articles
+    resources :editorial_pages
+    resources :external_publications
+    resources :help_resources
+    resources :external_courses
+    resources :contact_messages, only: %i[index show update]
     resources :patients do
       resources :clinical_notes, only: :create
       member do
@@ -26,7 +40,6 @@ Rails.application.routes.draw do
     root to: "dashboard#show"
   end
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check
 
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

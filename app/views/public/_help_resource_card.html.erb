@@ -1,0 +1,30 @@
+<%
+  accent_colors = {
+    "institucional" => "bg-sarah-calm",
+    "juridica" => "bg-sarah-forest",
+    "apoyo_comunitario" => "bg-sarah-accent",
+    "salud" => "bg-sarah-calm-deep",
+    "denuncia" => "bg-sarah-accent"
+  }
+%>
+<article class="sarah-card-modern p-6">
+  <div class="sarah-card-accent <%= accent_colors.fetch(resource.category, "bg-sarah-calm") %>" aria-hidden="true"></div>
+  <div class="pl-2">
+    <span class="<%= help_resource_category_chip_class(resource.category) %>">
+      <%= help_resource_category_label(resource.category) %>
+    </span>
+    <h2 class="mt-3 text-lg font-semibold text-sarah-ink"><%= resource.name %></h2>
+    <% if resource.provider.present? %>
+      <p class="mt-1 text-sm text-sarah-muted"><%= resource.provider %></p>
+    <% end %>
+    <p class="mt-3 text-sm leading-relaxed text-sarah-muted"><%= resource.description %></p>
+    <% if resource.verified_at.present? %>
+      <p class="mt-3 text-xs text-sarah-muted/90">Verificado: <%= l(resource.verified_at.to_date, format: :long) %></p>
+    <% end %>
+    <div class="mt-5 flex flex-wrap items-center gap-2">
+      <%= external_link_to "Visitar recurso", resource.external_url,
+        class: "inline-flex text-sm font-medium text-sarah-calm hover:underline" %>
+      <%= external_link_badge %>
+    </div>
+  </div>
+</article>

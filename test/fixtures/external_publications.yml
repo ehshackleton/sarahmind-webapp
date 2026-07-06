@@ -1,0 +1,9 @@
+published_news:
+  title: Noticia de prueba
+  source_name: Fuente Test
+  source_url: https://example.com/noticia
+  publication_date: 2026-07-01
+  summary: Resumen breve de la noticia externa para pruebas.
+  category: Actualidad
+  status: published
+  published_at: <%= 1.day.ago.to_fs(:db) %>

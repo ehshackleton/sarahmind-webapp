@@ -1,0 +1,10 @@
+active_resource:
+  name: Recurso de prueba
+  provider: Institución Test
+  category: institucional
+  description: Descripción breve del recurso de ayuda para pruebas automatizadas.
+  external_url: https://example.com/recurso
+  country_or_scope: Chile
+  emergency_level: orientacion
+  verified_at: <%= 1.day.ago.to_fs(:db) %>
+  is_active: true

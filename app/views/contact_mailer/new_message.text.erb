@@ -1,0 +1,14 @@
+Nuevo mensaje de contacto — SarahMind
+=====================================
+
+Nombre o seudónimo: <%= @contact_message.name.presence || "No indicado" %>
+Correo: <%= @contact_message.email %>
+Teléfono: <%= @contact_message.phone.presence || "No indicado" %>
+Motivo: <%= ContactMessage::REASONS[@contact_message.reason] %>
+
+Mensaje:
+<%= @contact_message.body %>
+
+---
+Consentimiento de privacidad: aceptado
+Recibido: <%= l(@contact_message.created_at, format: :long) %>
