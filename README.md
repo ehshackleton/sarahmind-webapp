@@ -92,11 +92,19 @@ El archivo `docker-compose.production.yml` levanta:
 
 ### Secrets y variables en GitHub
 
-Secrets del repositorio:
+Secrets del repositorio (requeridos para el workflow de deploy):
 
 - `SSH_HOST`
 - `SSH_USER`
 - `SSH_PRIVATE_KEY`
+
+Configúralos con la CLI de GitHub (sustituye los valores):
+
+```bash
+gh secret set SSH_HOST --body "IP_O_HOSTNAME_DE_LA_VM"
+gh secret set SSH_USER --body "azureuser"
+gh secret set SSH_PRIVATE_KEY < /ruta/a/tu/clave_privada
+```
 
 Variables opcionales del repositorio:
 
@@ -115,6 +123,29 @@ Una vez configurada la VM y los secrets, ejecuta manualmente el workflow `Deploy
 4. exige que exista `.env.production`
 5. ejecuta `docker compose -f docker-compose.production.yml --env-file .env.production build`
 6. ejecuta `docker compose -f docker-compose.production.yml --env-file .env.production up -d --remove-orphans`
+7. carga contenido público idempotente (`db/seeds/public_content.rb`)
+8. verifica `https://APP_HOST/up`
+
+### Despliegue manual en la VM
+
+Si aún no están los secrets de GitHub, en la VM:
+
+```bash
+cd /home/azureuser/sarahmind-webapp
+# Asegúrate de tener .env.production completo (ver .env.production.example)
+./scripts/deploy-on-vm.sh
+```
+
+Variables nuevas a añadir en `.env.production` si vienen de una versión anterior:
+
+```bash
+CONTACT_INBOX_EMAIL=eqmunozh@gmail.com
+SMTP_ADDRESS=...
+SMTP_PORT=587
+SMTP_USERNAME=...
+SMTP_PASSWORD=...
+SMTP_DOMAIN=sarahmind.cl
+```
 
 ## Documentación del proyecto
 
