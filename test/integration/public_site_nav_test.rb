@@ -5,7 +5,8 @@ class PublicSiteNavTest < ActionDispatch::IntegrationTest
     get root_url
     assert_response :success
 
-    assert_select "header[data-controller='public-nav']"
+    assert_select ".sarah-public-nav-shell[data-controller='public-nav']"
+    assert_select "header.sarah-public-header"
     assert_select "button[aria-controls='public-nav-drawer']"
     assert_select "button[aria-label='Abrir menú de navegación']"
     assert_select "#public-nav-drawer .sarah-nav-panel[role='dialog'][aria-modal='true']"

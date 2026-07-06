@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["drawer", "overlay", "toggle", "panel", "firstLink"]
+  static targets = ["drawer", "overlay", "toggle", "panel", "firstLink", "header"]
   static classes = ["open", "scrolled"]
 
   connect() {
@@ -33,19 +33,23 @@ export default class extends Controller {
 
   open() {
     this.drawerTarget.classList.add(this.openClass)
+    this.drawerTarget.setAttribute("aria-hidden", "false")
     this.toggleTarget.setAttribute("aria-expanded", "true")
     this.panelTarget.setAttribute("aria-hidden", "false")
     document.body.classList.add("sarah-nav-open")
 
-    if (this.hasFirstLinkTarget) {
-      this.firstLinkTarget.focus()
-    }
+    requestAnimationFrame(() => {
+      if (this.hasFirstLinkTarget) {
+        this.firstLinkTarget.focus()
+      }
+    })
   }
 
   close() {
     if (!this.isOpen()) return
 
     this.drawerTarget.classList.remove(this.openClass)
+    this.drawerTarget.setAttribute("aria-hidden", "true")
     this.toggleTarget.setAttribute("aria-expanded", "false")
     this.panelTarget.setAttribute("aria-hidden", "true")
     this.unlockBody()
@@ -67,7 +71,8 @@ export default class extends Controller {
 
   handleScroll() {
     const scrolled = window.scrollY > 8
-    this.element.classList.toggle(this.scrolledClass, scrolled)
+    const header = this.hasHeaderTarget ? this.headerTarget : this.element
+    header.classList.toggle(this.scrolledClass, scrolled)
   }
 
   isOpen() {

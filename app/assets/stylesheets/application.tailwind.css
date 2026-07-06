@@ -89,6 +89,9 @@
   }
 
   .sarah-nav-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
     visibility: hidden;
     pointer-events: none;
   }
@@ -353,22 +356,23 @@
   }
 
   .sarah-nav-overlay {
-    position: fixed;
+    position: absolute;
     inset: 0;
-    z-index: 45;
     background: rgb(28 39 56 / 0.35);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity 250ms ease-out;
   }
 
   .sarah-nav-panel {
-    position: fixed;
+    position: absolute;
     top: 0;
     right: 0;
-    z-index: 50;
+    z-index: 1;
     display: flex;
     height: 100%;
+    max-height: 100dvh;
     width: min(100vw - 2rem, 22rem);
     flex-direction: column;
     border-left: 1px solid var(--color-sarah-border);
