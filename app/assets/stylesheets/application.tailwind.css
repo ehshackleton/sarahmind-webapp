@@ -225,6 +225,11 @@
     transform: scale(0.98);
   }
 
+  .sarah-nav-menu-toggle {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .sarah-trix-shell trix-toolbar {
     border: 1px solid var(--color-sarah-border);
     border-radius: 0.85rem 0.85rem 0 0;

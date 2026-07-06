@@ -9,6 +9,7 @@ class PublicSiteNavTest < ActionDispatch::IntegrationTest
     assert_select "header.sarah-public-header"
     assert_select "button[aria-controls='public-nav-drawer']"
     assert_select "button[aria-label='Abrir menú de navegación']"
+    assert_select "#public-nav-drawer[hidden]"
     assert_select "#public-nav-drawer .sarah-nav-panel[role='dialog'][aria-modal='true']"
     assert_select "nav[aria-label='Principal (móvil)']"
     assert_select "nav[aria-label='Principal']"

@@ -13,7 +13,8 @@ export default class extends Controller {
     document.addEventListener("keydown", this.handleKeydown)
     document.addEventListener("turbo:before-visit", this.handleTurboBefore)
 
-    this.drawerTarget.inert = true
+    this.setDrawerInert(true)
+    this.drawerTarget.hidden = true
     this.handleScroll()
   }
 
@@ -33,8 +34,9 @@ export default class extends Controller {
   }
 
   open() {
+    this.drawerTarget.hidden = false
     this.drawerTarget.classList.add(this.openClass)
-    this.drawerTarget.inert = false
+    this.setDrawerInert(false)
     this.drawerTarget.setAttribute("aria-hidden", "false")
     this.toggleTarget.setAttribute("aria-expanded", "true")
     this.panelTarget.setAttribute("aria-hidden", "false")
@@ -51,7 +53,8 @@ export default class extends Controller {
     if (!this.isOpen()) return
 
     this.drawerTarget.classList.remove(this.openClass)
-    this.drawerTarget.inert = true
+    this.drawerTarget.hidden = true
+    this.setDrawerInert(true)
     this.drawerTarget.setAttribute("aria-hidden", "true")
     this.toggleTarget.setAttribute("aria-expanded", "false")
     this.panelTarget.setAttribute("aria-hidden", "true")
@@ -84,5 +87,11 @@ export default class extends Controller {
 
   unlockBody() {
     document.body.classList.remove("sarah-nav-open")
+  }
+
+  setDrawerInert(inert) {
+    if ("inert" in this.drawerTarget) {
+      this.drawerTarget.inert = inert
+    }
   }
 }
