@@ -1,0 +1,730 @@
+#+TITLE: SarahMind — Contexto maestro para habilitar nueva información pública
+#+SUBTITLE: Arquitectura de información, contenido, requerimientos y criterios de aceptación
+#+AUTHOR: SarahMind / Ethel Muñoz Herrera
+#+DATE: 2026-07-05
+#+LANGUAGE: es
+#+OPTIONS: toc:3 num:t ^:nil
+#+STARTUP: overview
+#+PROPERTY: header-args :eval never-export
+
+* Propósito del documento
+
+Este documento sirve como contexto funcional y editorial para implementar la nueva
+información del sitio público de SarahMind. Debe ser utilizado por desarrollo,
+diseño, contenido y revisión clínica como una fuente única de alcance.
+
+La implementación debe conservar el portal privado existente y habilitar una
+experiencia pública clara, sobria, accesible y segura para personas que buscan
+orientación, apoyo terapéutico, educación y recursos vinculados a violencia de
+género, abuso y maltrato.
+
+* Objetivo de la entrega
+
+Actualizar el sitio público para:
+
+- Reemplazar el menú editorial actual por la nueva estructura definida.
+- Separar =Noticias= y =Recursos de ayuda= como secciones distintas.
+- Incorporar las páginas clínicas/editoriales nuevas: =Tratamientos y acompañamiento=
+  y =Tipos de intervención específica=.
+- Publicar el curso externo informado, con transparencia sobre su proveedor.
+- Exponer contacto público actualizado y un canal de orientación no urgente.
+- Mantener el portal de usuario como acceso utilitario persistente, sin mezclarlo
+  con la navegación editorial.
+- Preservar privacidad, lenguaje no revictimizante y advertencias claras sobre
+  emergencias y límites del servicio.
+
+* Principios editoriales y de seguridad
+
+** Lenguaje
+
+- Escribir en español de Chile, con tono claro, cercano, profesional y respetuoso.
+- Evitar frases que culpabilicen, patologizen o prometan resultados terapéuticos.
+- Hablar de "personas", "víctimas", "sobrevivientes" o "mujeres, niñas y adolescentes"
+  según corresponda al contenido; no usar términos como diagnósticos sin contexto.
+- Preferir "puede afectar", "puede requerir evaluación profesional" y "se aborda
+  de forma personalizada" por sobre afirmaciones absolutas.
+- No publicar testimonios identificables ni historias clínicas en el sitio público.
+
+** Alcance clínico
+
+- La información pública es orientativa y educativa; no reemplaza diagnóstico,
+  tratamiento, evaluación de riesgo ni atención de emergencia.
+- Todo contenido clínico debe ser revisado y aprobado por Ethel Muñoz Herrera antes
+  de publicarse.
+- La determinación de tratamiento, frecuencia, modalidad y pertinencia debe quedar
+  explícitamente sujeta a evaluación profesional individual.
+
+** Seguridad en situaciones urgentes
+
+- Cada página pública debe incluir, en el footer o bloque contextual, una llamada
+  breve de seguridad: "Este sitio no atiende emergencias. Si existe riesgo inmediato,
+  contacta los servicios de emergencia de tu país o los canales oficiales disponibles."
+- Las páginas =Inicio=, =Tratamientos=, =Tipos de intervención específica=,
+  =Recursos de ayuda= y =Contacto= deben tener un bloque visible de ayuda urgente.
+- El formulario de contacto no debe presentarse como canal de respuesta inmediata.
+- No pedir información clínica detallada, antecedentes traumáticos ni documentación
+  sensible en formularios públicos.
+
+** Privacidad y datos personales
+
+- Incluir enlaces visibles a =Política de privacidad= y =Términos de uso= antes de
+  activar el formulario de contacto.
+- El formulario debe pedir la mínima información necesaria: nombre o seudónimo,
+  correo, teléfono opcional, motivo de contacto y mensaje breve.
+- Incluir una casilla de consentimiento informada antes de enviar.
+- Configurar protección antispam, registro de auditoría y acceso restringido a los
+  mensajes recibidos.
+- No incorporar píxeles publicitarios, perfiles de remarketing ni trackers invasivos
+  en páginas de ayuda, contacto o recursos sensibles.
+
+* Alcance funcional
+
+** Incluido en esta entrega
+
+1. Menú público nuevo y responsive.
+2. Ocho páginas editoriales públicas.
+3. Acceso persistente al portal de usuario existente.
+4. Bloques de emergencia y límites de atención.
+5. Catálogo mínimo de un curso externo.
+6. Listado editorial de cuatro noticias externas.
+7. Directorio de cinco recursos de ayuda externos.
+8. Página de contacto con correo, teléfono y formulario seguro.
+9. Footer con contacto, privacidad, términos y acceso al portal.
+10. Redirecciones desde URLs públicas antiguas cuando corresponda.
+
+** No incluido salvo aprobación posterior
+
+- Reserva automática de horas o pago en línea.
+- Chat de crisis o atención de emergencia 24/7.
+- Diagnóstico automatizado, triage clínico automatizado o recomendaciones terapéuticas
+  generadas por IA.
+- Publicación de fichas clínicas, resultados, expedientes o información de pacientes.
+- Inscripción, certificación o cobro directo por el curso externo.
+- Carga pública de testimonios sin moderación y consentimiento documentado.
+
+* Arquitectura de información objetivo
+
+** Menú principal público
+
+| Orden | Etiqueta visible                   | URL propuesta                         | Tipo                     |
+|-------+------------------------------------+---------------------------------------+--------------------------|
+|     1 | Inicio                             | =/=                                   | Página editorial         |
+|     2 | Quiénes somos                      | =/quienes-somos=                      | Página editorial         |
+|     3 | Tratamientos y acompañamiento      | =/tratamientos-acompanamiento=        | Página editorial         |
+|     4 | Tipos de intervención específica   | =/intervenciones-especificas=         | Página editorial         |
+|     5 | Cursos                             | =/cursos=                             | Catálogo externo         |
+|     6 | Noticias                           | =/noticias=                           | Listado editorial        |
+|     7 | Recursos de ayuda                  | =/recursos-ayuda=                     | Directorio externo       |
+|     8 | Contacto                           | =/contacto=                           | Formulario y datos       |
+
+** Acceso utilitario
+
+- Botón visible: =Portal de usuario= o =Iniciar sesión=.
+- URL actual a conservar: =/users/sign_in=.
+- Ubicación recomendada: extremo derecho del encabezado de escritorio y menú móvil.
+- No requiere cambio de autenticación en esta entrega.
+
+** Elementos globales
+
+- Header: marca SarahMind, navegación principal, botón Portal de usuario y menú móvil.
+- Footer: resumen de propósito, contacto, enlaces a privacidad/términos, acceso al
+  portal y advertencia de atención no urgente.
+- Breadcrumbs: opcionales para páginas interiores, recomendados para accesibilidad.
+- Botón o enlace "Volver arriba": recomendado en páginas extensas.
+
+* Migración desde el sitio actual
+
+| URL o sección actual          | Acción objetivo                                                   |
+|-------------------------------+-------------------------------------------------------------------|
+| =/=                           | Mantener URL; reemplazar contenido y CTAs.                        |
+| =/quienes-somos=              | Mantener URL; reemplazar con contenido ampliado.                  |
+| =/cursos=                     | Mantener URL; convertir lista simple en tarjeta de curso externo. |
+| =/tips-ejercicios=            | Redirigir 301 a =/recursos-ayuda= o conservar como sección futura.|
+| =/noticias-recursos=          | Redirigir 301 a =/noticias=; crear =/recursos-ayuda= separado.   |
+| =/contacto=                   | Mantener URL; actualizar datos y habilitar formulario seguro.     |
+| =/users/sign_in=              | Mantener sin cambios funcionales.                                 |
+| No existe                     | Crear =/tratamientos-acompanamiento=.                              |
+| No existe                     | Crear =/intervenciones-especificas=.                               |
+
+Nota: si =Tips y ejercicios= contiene material útil futuro, se recomienda conservar
+la ruta temporalmente y redirigir sus contenidos individuales a una categoría
+"Autocuidado y ejercicios" dentro de =Recursos de ayuda=.
+
+* Modelo de contenido para CMS o código
+
+** Página editorial
+
+Cada página debe soportar, como mínimo:
+
+- =title=: título SEO y visible.
+- =slug=: ruta pública.
+- =lead=: introducción breve.
+- =sections=: bloques ricos con título, texto, listas y enlaces.
+- =hero_image=: opcional; sólo imágenes con licencia o autorización.
+- =cta_primary=: etiqueta y destino.
+- =cta_secondary=: opcional.
+- =emergency_banner=: habilitado/deshabilitado por página.
+- =seo_title= y =seo_description=.
+- =published_at= y =updated_at=.
+- =status=: borrador, revisión clínica, aprobado, publicado.
+
+** Noticia externa
+
+- =title=
+- =source_name=
+- =source_url=
+- =publication_date=
+- =summary=: máximo 280 caracteres, redactado por SarahMind.
+- =category=
+- =featured_image=: sólo si existe derecho de uso; por defecto no replicar imágenes.
+- =external=true=
+- =reviewed_at=
+
+** Recurso de ayuda externo
+
+- =name=
+- =provider=
+- =category=: institucional, jurídica, apoyo comunitario, salud, denuncia.
+- =description=: máximo 320 caracteres.
+- =external_url=
+- =country_or_scope=
+- =emergency_level=: informativo, orientación, denuncia, emergencia.
+- =reviewed_at=
+- =is_active=
+
+** Curso externo
+
+- =title=
+- =provider=
+- =description=
+- =cost_label=
+- =external_url=
+- =format=
+- =audience=
+- =disclaimer=
+- =is_active=
+- =reviewed_at=
+
+* Contenido editorial listo para habilitar
+
+** Inicio
+
+*** H1
+
+=Acompañamiento, orientación y recursos para vivir una vida libre de violencia=
+
+*** Bajada
+
+La violencia de género es una de las formas más dolorosas de vulneración de los
+derechos humanos. Puede afectar a mujeres, niñas y adolescentes a lo largo de todo
+el curso de vida, sin distinción de edad, origen o condición social.
+
+SarahMind nace desde la convicción de que la información, la educación, la conciencia
+colectiva y un acompañamiento pertinente son fundamentales para avanzar hacia una
+vida libre de violencia. Aquí encontrarás orientación, contenidos, recursos de ayuda
+y vías de contacto para acompañar procesos de reparación y fortalecimiento personal.
+
+Hablar de violencia de género no consiste sólo en denunciar los hechos: también es
+reafirmar el derecho a vivir sin miedo, control, opresión ni maltrato.
+
+*** Propósito destacado
+
+=Construir una comunidad basada en la libertad, la igualdad, la justicia y la equidad.=
+
+*** CTAs
+
+| CTA                         | Destino                              | Prioridad |
+|-----------------------------+--------------------------------------+-----------|
+| Conoce nuestro acompañamiento | =/tratamientos-acompanamiento=     | Primaria  |
+| Revisa recursos de ayuda    | =/recursos-ayuda=                   | Secundaria|
+| Contáctanos                 | =/contacto=                          | Secundaria|
+| Accede al portal            | =/users/sign_in=                     | Utilitaria|
+
+*** Bloques recomendados
+
+1. *Acompañamiento profesional*: enlace a tratamientos y acompañamiento.
+2. *Intervenciones específicas*: enlace a áreas de trabajo terapéutico.
+3. *Cursos y formación*: enlace al curso disponible.
+4. *Noticias y recursos*: dos tarjetas recientes + acceso al directorio.
+5. *¿Necesitas orientación?*: CTA a contacto con advertencia de no emergencia.
+6. *Ayuda urgente*: bloque visible y breve.
+
+** Quiénes somos
+
+*** H1
+
+=Quiénes somos=
+
+*** Texto propuesto
+
+Somos un equipo profesional especializado en violencia de género, abuso y maltrato,
+comprometido con los derechos humanos y con la construcción de una sociedad más justa
+y segura.
+
+Nuestra misión es brindar acompañamiento integral a personas que han vivido
+vulneraciones de derechos, ofreciendo un espacio de escucha, apoyo emocional y
+herramientas terapéuticas que permitan recuperar confianza, restituir la sensación de
+seguridad y reconectar con la propia dignidad.
+
+Creemos que cada persona merece una atención respetuosa, empática y profesional.
+Trabajamos desde una perspectiva que reconoce la complejidad de la violencia de género,
+busca romper los círculos de silencio y fortalecer la autonomía de quienes deciden
+iniciar un proceso de acompañamiento.
+
+Este proyecto es más que un servicio: es un compromiso ético y profundamente humano
+con la transformación social. Estamos aquí para acompañar, orientar y caminar junto a
+quienes buscan reconstruir sus vidas libres de violencia.
+
+*** Bloques adicionales
+
+- *Enfoque de trabajo*: derechos humanos, respeto, confidencialidad, cuidado,
+  autonomía y no revictimización.
+- *Profesional responsable*: Ethel Muñoz Herrera, Psicóloga Clínica, Terapia
+  Relacional Breve, Cédula n.º 6825 del Colegio de Psicólogos de Chile.
+- *Límites del servicio*: SarahMind no reemplaza atención de urgencia ni servicios
+  públicos de emergencia.
+
+** Tratamientos y acompañamiento
+
+*** H1
+
+=Tratamientos y acompañamiento=
+
+*** Introducción segura
+
+Las experiencias de violencia pueden dejar huellas emocionales, relacionales y
+cotidianas que requieren una atención cuidadosa. Cada proceso es distinto; por ello,
+la orientación terapéutica se define de manera personalizada luego de una evaluación
+profesional.
+
+En SarahMind se trabajan enfoques que pueden contribuir al procesamiento de
+experiencias de maltrato, al fortalecimiento de recursos personales y a la construcción
+de vínculos más seguros. La información de esta sección es orientativa y no reemplaza
+una evaluación clínica.
+
+*** Modelos de atención
+
+**** Terapia Cognitivo-Conductual
+
+Enfoque orientado a identificar y trabajar pensamientos, emociones y conductas que
+pueden mantenerse después de experiencias de violencia. Puede utilizarse para abordar
+síntomas de ansiedad, ánimo bajo, estrés y dificultades de regulación emocional, de
+acuerdo con la evaluación profesional.
+
+**** Psicoanálisis relacional e intersubjetivo
+
+Enfoque que explora la influencia de los vínculos pasados y presentes en la identidad,
+la percepción de sí misma y la manera de relacionarse. Puede ser útil para comprender
+cómo las experiencias de abuso o maltrato impactan la confianza y la posibilidad de
+construir relaciones más seguras.
+
+**** Terapia narrativa
+
+Enfoque que ayuda a revisar y reconstruir la historia personal, diferenciando a la
+persona de las experiencias traumáticas. Puede favorecer la resignificación de vivencias
+de maltrato, el fortalecimiento de la autoestima y la recuperación de sentido de agencia.
+
+*** CTA
+
+=Solicitar orientación= → =/contacto=
+
+*** Nota obligatoria
+
+El tratamiento apropiado, su frecuencia y modalidad se determinan tras una evaluación
+profesional. Si existe riesgo inmediato o una crisis, no esperes una respuesta por este
+sitio: utiliza canales de emergencia o atención urgente disponibles en tu territorio.
+
+** Tipos de intervención específica
+
+*** H1
+
+=Tipos de intervención específica=
+
+*** Introducción
+
+Algunas experiencias requieren apoyos especializados y una evaluación cuidadosa del
+riesgo, las redes disponibles y las necesidades de cada persona. Estas áreas describen
+posibles focos de trabajo terapéutico; no constituyen un diagnóstico ni sustituyen una
+consulta clínica.
+
+*** Áreas de trabajo
+
+**** Dificultades relacionadas con personalidad, autoimagen y patrones relacionales
+
+La violencia prolongada o naturalizada puede afectar la forma en que una persona se
+percibe y se vincula. El proceso terapéutico puede orientarse a comprender y flexibilizar
+patrones que generan sufrimiento, fortaleciendo el autocuidado, los límites y la
+capacidad de tomar decisiones.
+
+Nota editorial: si se utilizará el rótulo clínico "trastornos de personalidad", debe
+ser aprobado por la profesional responsable y contextualizarse con especial cuidado.
+
+**** Conducta e ideación suicida
+
+La desesperanza y el dolor emocional intenso requieren una evaluación prioritaria y un
+plan de seguridad individual. La intervención puede incluir regulación emocional,
+identificación de señales de alerta, activación de redes de apoyo y derivación urgente
+cuando sea necesario.
+
+Bloque obligatorio: "Si estás pensando en hacerte daño o existe peligro inmediato,
+contacta un servicio de emergencia o acude al centro de urgencia más cercano."
+
+**** Consumo de sustancias
+
+Algunas personas recurren al alcohol u otras sustancias como forma de afrontar el dolor
+emocional. El abordaje debe considerar factores psicológicos, sociales y de salud,
+coordinando apoyos especializados cuando corresponda.
+
+**** Dificultades de vínculo y apego
+
+El maltrato puede afectar la confianza y la capacidad de establecer relaciones seguras.
+El acompañamiento puede enfocarse en comprender estos patrones, reparar experiencias
+relacionales y construir vínculos más saludables.
+
+*** CTA
+
+=Conoce los tratamientos y acompañamiento= → =/tratamientos-acompanamiento=
+
+** Cursos
+
+*** H1
+
+=Cursos=
+
+*** Introducción
+
+Espacio para reunir oportunidades de formación relacionadas con bienestar, autocuidado
+y herramientas de acompañamiento. Los cursos externos son gestionados por sus propios
+proveedores; SarahMind sólo facilita el acceso informativo.
+
+*** Curso inicial
+
+| Campo            | Contenido                                                        |
+|------------------+------------------------------------------------------------------|
+| Título           | Curso online de Coaching Neurobiológico                          |
+| Proveedor        | Coaching Neurobiológico                                          |
+| Modalidad        | Online                                                           |
+| Costo            | Gratuito, según información del proveedor                        |
+| Enlace           | https://coachingneurobiologico.com/contacto/                     |
+| Acción           | =Ver información del curso=                                     |
+| Aviso            | Se abre en un sitio externo. Revisa condiciones y privacidad.    |
+
+Requisito técnico: abrir enlaces externos en una pestaña nueva, usando =rel="noopener
+noreferrer"=. No afirmar que SarahMind imparte, certifica, acredita o supervisa el
+curso, salvo confirmación escrita del proveedor.
+
+** Noticias
+
+*** H1
+
+=Noticias=
+
+*** Introducción
+
+Selección editorial de noticias, estudios y materiales de interés público vinculados a
+violencia de género, acceso a justicia, derechos y no discriminación. Cada publicación
+redirecciona a su fuente original.
+
+*** Publicaciones iniciales
+
+| Título de referencia                                                   | Fuente                    | URL |
+|------------------------------------------------------------------------+---------------------------+-----|
+| Desigualdad territorial y violencia contra las mujeres en Chile       | CIPER Chile               | https://www.ciperchile.cl/2025/10/06/desigualdad-territorial-y-violencia-contra-las-mujeres-en-chile-una-mirada-critica/ |
+| Guía de atención de usuarias víctimas de violencia de género          | Poder Judicial de Chile   | https://secretariadegenero.pjud.cl/index.php/secretaria-tecnica-de-igualdad-de-genero-y-no-discriminacion/blog-noticias/901-lanzamiento-y-difusion-de-la-guia-de-atencion-de-usuarias-victimas-de-violencia-de-genero-en-el-ambito-de-pareja-o-intrafamiliar |
+| TEDH condena a Italia por negligencia y lenguaje sexista               | Diario Constitucional     | https://www.diarioconstitucional.cl/2026/07/05/tedh-condena-a-italia-por-negligencia-y-lenguaje-sexista-en-caso-de-violencia-de-genero/ |
+| Violencia de género en política: declaración pública de Michelle Bachelet | Radio Universidad de Chile | https://radio.uchile.cl/2026/07/03/michelle-bachelet-cuestiona-violencia-de-genero-en-politica-sabemos-lo-que-le-paso-a-evelyn-matthei-durante-la-campana/ |
+
+*** Reglas de publicación
+
+- Validar manualmente que cada enlace esté activo antes de publicar y en cada revisión
+  editorial trimestral.
+- Mostrar fuente y fecha de publicación original.
+- Redactar sólo una sinopsis propia y breve; no copiar artículos ni imágenes de terceros
+  sin autorización.
+- Presentar la noticia como enlace externo, no como declaración institucional de
+  SarahMind.
+
+** Recursos de ayuda
+
+*** H1
+
+=Recursos de ayuda=
+
+*** Introducción obligatoria
+
+Este directorio reúne canales externos de orientación, denuncia y apoyo. SarahMind no
+administra estos servicios ni controla sus tiempos de respuesta. En una emergencia o
+situación de riesgo inmediato, utiliza los servicios oficiales de emergencia disponibles
+en tu país.
+
+*** Directorio inicial
+
+| Nombre | Tipo | Descripción breve | URL |
+|--------+------+-------------------+-----|
+| Programa Apoyo a Víctimas | Institucional | Orientación y apoyo para víctimas de delitos, según cobertura y condiciones del servicio. | https://www.apoyovictimas.cl/ |
+| Red de apoyo a mujeres víctimas de violencia | Institucional | Información y acceso a apoyos del Ministerio de la Mujer y la Equidad de Género. | https://minmujeryeg.gob.cl/?page_id=3911 |
+| Fiscalía de Chile: víctimas y testigos | Denuncia y orientación | Información para personas adultas víctimas o testigos, incluyendo vías de contacto institucional. | https://www.fiscaliadechile.cl/victimas-y-testigos/adultos/inicio |
+| Con Amigas y en la Casa | Apoyo comunitario | Recurso externo de información y acompañamiento en derechos sexuales y reproductivos. | https://www.instagram.com/conlasamigasyenlacasa?igsh=aDFha2t3Z2xjODlk |
+| ABOFEM | Jurídico | Asociación de Abogadas Feministas; revisar servicios y formas de contacto directamente en su sitio. | https://abofem.cl/ |
+
+*** Reglas de publicación
+
+- Etiquetar todos los recursos como "sitio externo".
+- Incluir fecha de última verificación visible para cada ficha.
+- No solicitar ni transmitir datos personales hacia los proveedores externos.
+- No usar logos de instituciones externas sin autorización.
+- Revisar la vigencia de enlaces y servicios al menos cada tres meses.
+
+** Contacto
+
+*** H1
+
+=Contacto=
+
+*** Texto de apertura
+
+Si buscas orientación o deseas conocer más sobre SarahMind, puedes escribirnos o
+llamarnos por los siguientes canales. Este canal no reemplaza la atención de emergencia
+y no garantiza respuesta inmediata.
+
+*** Datos visibles
+
+| Campo   | Valor                 |
+|---------+-----------------------|
+| Correo  | eqmunozh@gmail.com    |
+| Teléfono| +56 9 9327 2166       |
+
+*** Formulario recomendado
+
+| Campo | Obligatorio | Validación |
+|-------+-------------+------------|
+| Nombre o seudónimo | No | máximo 100 caracteres |
+| Correo electrónico | Sí | formato de correo válido |
+| Teléfono | No | formato internacional o nacional válido |
+| Motivo de contacto | Sí | selector: orientación, tratamientos, cursos, otro |
+| Mensaje breve | Sí | máximo 1.000 caracteres; advertencia: no incluir datos clínicos sensibles |
+| Consentimiento de privacidad | Sí | checkbox no preseleccionado |
+
+*** Mensajes funcionales
+
+- Antes de enviar: "No utilices este formulario para emergencias o situaciones de
+  peligro inmediato."
+- Éxito: "Recibimos tu mensaje. Te responderemos por el canal indicado. Si existe
+  riesgo inmediato, utiliza los servicios de emergencia o canales oficiales de ayuda."
+- Error: mensaje claro sin perder el contenido ingresado por la persona.
+
+*** Implementación técnica mínima
+
+- Protección antispam no invasiva.
+- Validación en cliente y servidor.
+- Envío seguro al correo operativo o bandeja privada.
+- Registro de fecha, consentimiento y estado de respuesta; no almacenar IP salvo que
+  exista justificación de seguridad documentada.
+- Sin autocontestador que prometa plazos no confirmados.
+
+* Diseño y experiencia de usuario
+
+** Dirección visual
+
+- Mantener una estética sobria, cálida, profesional y no sensacionalista.
+- Usar espacios amplios, tipografía legible y contrastes accesibles.
+- Evitar imágenes explícitas de violencia, dramatización, cuerpos vulnerables o escenas
+  que puedan activar recuerdos traumáticos.
+- Priorizar ilustraciones abstractas, naturaleza, texturas suaves, manos no
+  identificables o fotografía editorial con consentimiento verificable.
+- Evitar el uso obligatorio de carruseles, videos automáticos o sonidos.
+
+** Accesibilidad
+
+- HTML semántico: un único =h1= por página y jerarquía coherente de encabezados.
+- Todo elemento interactivo debe poder utilizarse con teclado.
+- Texto alternativo descriptivo en imágenes informativas; imágenes decorativas con
+  alternativa vacía.
+- Enlaces externos identificados por texto y/o icono con etiqueta accesible.
+- Tamaño de texto legible, contraste suficiente y diseño responsive.
+- Idioma principal configurado como =es-CL=.
+- Mantener el enlace "Ir al contenido principal" y asegurar que funcione.
+- El menú móvil no debe duplicar enlaces ni crear focos de teclado invisibles.
+
+* SEO y metadatos
+
+** Reglas generales
+
+- Títulos de página únicos y descriptivos.
+- Metadescripciones de 140 a 160 caracteres, sin promesas terapéuticas absolutas.
+- URLs en minúsculas, sin tildes, estables y con guiones.
+- Configurar =canonical= por página, =robots.txt= y sitemap XML.
+- No indexar páginas privadas del portal, recuperación de contraseña ni datos de usuario.
+- Implementar metadatos de Open Graph con imágenes institucionales no sensibles.
+
+** Propuestas iniciales
+
+| Página | SEO title | Meta description |
+|--------+-----------+------------------|
+| Inicio | SarahMind \vert{} Acompañamiento, orientación y recursos | Información, acompañamiento y recursos para personas que han vivido violencia, abuso o maltrato. |
+| Quiénes somos | Quiénes somos \vert{} SarahMind | Conoce el enfoque humano, profesional y centrado en derechos de SarahMind. |
+| Tratamientos | Tratamientos y acompañamiento \vert{} SarahMind | Conoce los enfoques de acompañamiento terapéutico y sus límites de atención. |
+| Intervenciones | Tipos de intervención específica \vert{} SarahMind | Información orientativa sobre áreas de apoyo terapéutico especializado. |
+| Cursos | Cursos \vert{} SarahMind | Encuentra oportunidades de formación y recursos externos sobre bienestar y acompañamiento. |
+| Noticias | Noticias \vert{} SarahMind | Noticias y materiales de interés sobre violencia de género, derechos y acceso a justicia. |
+| Recursos | Recursos de ayuda \vert{} SarahMind | Directorio de canales institucionales, jurídicos y comunitarios de apoyo. |
+| Contacto | Contacto \vert{} SarahMind | Contacta a SarahMind para orientación e información. No es un canal de emergencia. |
+
+* Requerimientos técnicos de implementación
+
+** Navegación
+
+- Implementar los ocho ítems en el menú principal con orden estable.
+- Mantener el acceso al portal de usuario separado visualmente.
+- Marcar la página actual mediante =aria-current="page"=.
+- Corregir cualquier duplicación visual o semántica de navegación en desktop y móvil.
+
+** Gestión de contenido
+
+- El contenido debe poder editarse sin modificar código, cuando la arquitectura
+  actual lo permita.
+- Implementar estados editoriales: borrador → revisión clínica → aprobado → publicado.
+- Registrar responsable y fecha de modificación por cada noticia, recurso y curso.
+- Permitir despublicar un enlace externo inmediatamente si deja de ser apropiado,
+  válido o seguro.
+
+** Enlaces externos
+
+- Abrir sitios de terceros en nueva pestaña con =target="_blank"= y
+  =rel="noopener noreferrer"=.
+- Identificar visualmente que el enlace lleva a un sitio externo.
+- Eliminar parámetros de seguimiento no esenciales de enlaces compartidos, salvo que
+  sean estrictamente requeridos por el proveedor.
+- Comprobar estado HTTP y destino final antes de cada publicación.
+
+** Seguridad de formulario
+
+- Usar HTTPS, validación de entrada, límites de longitud y protección CSRF.
+- Aplicar rate limiting y mecanismo antispam.
+- Escapar o sanitizar toda entrada que pueda ser mostrada posteriormente.
+- Almacenar sólo datos mínimos y definir una política de retención.
+- Proteger las credenciales de correo mediante variables de entorno o gestor de secretos;
+  nunca incluir claves en repositorios ni en código cliente.
+
+** Analítica responsable
+
+- Medir sólo eventos agregados: vistas de página, clics en CTAs, clics a recursos
+  externos y envíos exitosos de formulario.
+- No enviar texto de formularios, información de salud ni identificadores sensibles a
+  plataformas de analítica.
+- Documentar cualquier herramienta de medición en la política de privacidad.
+
+* Criterios de aceptación
+
+** Navegación y contenido
+
+- [ ] El menú muestra exactamente: Inicio, Quiénes somos, Tratamientos y
+  acompañamiento, Tipos de intervención específica, Cursos, Noticias, Recursos de
+  ayuda y Contacto.
+- [ ] El Portal de usuario sigue disponible y dirige a =/users/sign_in=.
+- [ ] Cada ítem del menú lleva a una URL pública funcional y responsive.
+- [ ] =Noticias= y =Recursos de ayuda= son páginas separadas.
+- [ ] =Tratamientos y acompañamiento= e =Intervenciones específicas= están publicadas
+  como páginas distintas.
+- [ ] Las rutas antiguas poseen redirecciones permanentes o contenido equivalente.
+- [ ] No se muestran textos de ejemplo, enlaces rotos, "próximamente" ni datos de
+  contacto antiguos.
+
+** Seguridad y cuidado
+
+- [ ] Inicio, tratamientos, intervenciones, recursos y contacto incluyen advertencia
+  de que no es un canal de emergencia.
+- [ ] El contacto público muestra =eqmunozh@gmail.com= y =+56 9 9327 2166=.
+- [ ] El formulario no solicita datos clínicos sensibles.
+- [ ] El formulario requiere consentimiento de privacidad.
+- [ ] Los enlaces externos están identificados y usan protección =noopener noreferrer=.
+- [ ] No se presentan diagnósticos como si pudieran realizarse desde el sitio.
+
+** Calidad y accesibilidad
+
+- [ ] No existe duplicación de navegación accesible o visible.
+- [ ] La web funciona en móvil, tablet y escritorio.
+- [ ] La navegación por teclado alcanza menú, CTAs, formulario y footer.
+- [ ] No hay errores de contraste, encabezados saltados ni imágenes sin alternativa
+  adecuada.
+- [ ] Las páginas nuevas incluyen título, meta descripción, canonical y sitemap.
+
+* Plan de implementación por etapas
+
+** Etapa 1 — Preparación y resguardo
+
+1. Respaldar contenido, rutas y configuración actual.
+2. Crear ambientes de desarrollo/pruebas.
+3. Confirmar identidad visual, contenidos finales y responsable de aprobación clínica.
+4. Definir política de privacidad, términos y flujo de mensajes de contacto.
+
+** Etapa 2 — Arquitectura y páginas nuevas
+
+1. Actualizar header, menú móvil y footer.
+2. Crear rutas y plantillas para tratamientos, intervenciones, noticias y recursos.
+3. Migrar y ampliar Inicio, Quiénes somos, Cursos y Contacto.
+4. Implementar redirecciones desde rutas antiguas.
+
+** Etapa 3 — Contenido y enlaces externos
+
+1. Cargar texto aprobado de cada página.
+2. Publicar el curso externo con aviso de sitio de terceros.
+3. Cargar cuatro noticias como fichas externas.
+4. Cargar cinco recursos de ayuda con categorías y fecha de verificación.
+5. Validar cada URL, títulos, fuentes y fechas antes de producción.
+
+** Etapa 4 — Contacto, privacidad y seguridad
+
+1. Implementar formulario con validaciones y consentimiento.
+2. Configurar correo operativo mediante secretos.
+3. Agregar antispam, rate limiting y manejo seguro de errores.
+4. Publicar privacidad y términos.
+
+** Etapa 5 — QA y liberación
+
+1. Ejecutar pruebas funcionales y accesibilidad.
+2. Revisar contenido por profesional responsable.
+3. Probar redirecciones y SEO técnico.
+4. Publicar en producción.
+5. Realizar verificación post-despliegue y registrar evidencia.
+
+* Pruebas mínimas de QA
+
+| Área | Caso | Resultado esperado |
+|------+------|--------------------|
+| Header | Abrir cada enlace del menú | Ruta correcta y estado activo visible |
+| Móvil | Abrir/cerrar menú y navegar con teclado | Sin enlaces duplicados ni foco perdido |
+| Portal | Seleccionar Portal de usuario | Abre =/users/sign_in= sin alterar auth |
+| Noticias | Abrir cada ficha | Muestra fuente y abre URL externa segura |
+| Recursos | Abrir cada recurso | Enlace correcto y aviso de sitio externo |
+| Curso | Seleccionar CTA | Abre proveedor externo sin atribución falsa |
+| Contacto | Enviar formulario válido | Mensaje de éxito y recepción segura |
+| Contacto | Intentar envío sin consentimiento | Bloqueo con mensaje claro |
+| Seguridad | Ingresar HTML/JS en mensaje | Entrada sanitizada; no se ejecuta código |
+| Responsive | Revisar 320px, 768px y 1440px | Contenido legible y sin desbordes |
+| SEO | Inspeccionar metadatos y sitemap | Títulos/canonical correctos; privadas no indexadas |
+
+* Decisiones que requieren confirmación antes de producción
+
+1. Confirmar el horario o plazo estimado de respuesta para el canal de contacto. Si no
+   existe un compromiso formal, no publicar un plazo.
+2. Confirmar si el teléfono acepta llamadas, WhatsApp o ambos.
+3. Confirmar si "Portal de usuario" está destinado exclusivamente a pacientes ya
+   atendidas/os o si permitirá auto-registro.
+4. Confirmar si SarahMind presta atención presencial, remota o ambas, y en qué zonas.
+5. Confirmar si se publicarán honorarios, modalidades, duración de sesiones y criterios
+   de derivación.
+6. Aprobar clínicamente el uso o reemplazo del término "trastornos de personalidad".
+7. Revisar vigencia, pertinencia y seguridad de los enlaces externos antes de activarlos.
+8. Obtener autorización escrita para cualquier logo, imagen, testimonio o material de
+   terceros.
+
+* Fuente y trazabilidad
+
+Este contexto se elaboró a partir de la nota "Estructura de sitio público menú de
+inicio", remitida por Ethel Muñoz Herrera, que define el menú, los textos base,
+tratamientos, intervenciones, curso, noticias, recursos de ayuda y datos de contacto.
+
+Las URLs externas incluidas en este documento son referencias editoriales entregadas
+por la fuente. Deben verificarse manualmente antes de publicarse y en revisiones
+periódicas posteriores.

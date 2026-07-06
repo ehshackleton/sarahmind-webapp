@@ -17,14 +17,15 @@ module Portal
     end
 
     test "sessions_today lista citas programadas del día actual" do
-      travel_to Time.zone.parse("2026-06-15 12:00:00") do
+      session = therapy_sessions(:one)
+      travel_to session.starts_at.change(hour: 12) do
         admin = users(:admin)
         patient_scope = Pundit.policy_scope!(admin, Patient)
         session_scope = Pundit.policy_scope!(admin, TherapySession)
         snapshot = DashboardMetrics.new(patient_scope: patient_scope, session_scope: session_scope)
 
         assert_operator snapshot.to_h[:sessions_today], :>=, 1
-        assert(snapshot.today_scheduled_sessions.all? { |s| s.starts_at.to_date == Date.new(2026, 6, 15) })
+        assert(snapshot.today_scheduled_sessions.all? { |s| s.starts_at.to_date == session.starts_at.to_date })
       end
     end
   end

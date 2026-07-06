@@ -1,0 +1,2 @@
+class EditorialPagePolicy < BackofficeContentPolicy
+end

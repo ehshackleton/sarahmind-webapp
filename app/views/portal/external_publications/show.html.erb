@@ -1,0 +1,7 @@
+<% content_for :title, @publication.title %>
+<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm">
+  <h1 class="font-serif text-2xl font-semibold"><%= @publication.title %></h1>
+  <p class="mt-2 text-sm"><%= @publication.summary %></p>
+  <p class="mt-2 text-sm text-sarah-muted"><%= @publication.source_url %></p>
+  <%= link_to "Editar", edit_portal_external_publication_path(@publication), class: "mt-4 inline-block text-sarah-calm hover:underline" %>
+</section>

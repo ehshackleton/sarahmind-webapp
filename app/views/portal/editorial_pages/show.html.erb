@@ -1,0 +1,9 @@
+<% content_for :title, "#{@page.title} — Páginas editoriales" %>
+<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm">
+  <h1 class="font-serif text-2xl font-semibold"><%= @page.title %></h1>
+  <p class="mt-2 text-sm text-sarah-muted">Slug: <%= @page.slug %> · Estado: <%= @page.status %></p>
+  <div class="mt-6 flex gap-3">
+    <%= link_to "Editar", edit_portal_editorial_page_path(@page), class: "text-sarah-calm hover:underline" %>
+    <%= link_to "Volver", portal_editorial_pages_path, class: "text-sarah-muted hover:underline" %>
+  </div>
+</section>

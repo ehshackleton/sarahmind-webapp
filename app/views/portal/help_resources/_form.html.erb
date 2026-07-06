@@ -1,0 +1,15 @@
+<%= form_with(model: [ :portal, resource ], class: "space-y-4") do |f| %>
+  <% if resource.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"><%= resource.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <%= f.text_field :name, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :provider, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.select :category, HelpResource::CATEGORIES.map { |c| [c.humanize, c] }, {}, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_area :description, rows: 3, maxlength: 320, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.url_field :external_url, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :country_or_scope, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.select :emergency_level, HelpResource::EMERGENCY_LEVELS, {}, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.datetime_field :verified_at, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <label class="flex items-center gap-2 text-sm"><%= f.check_box :is_active %> Activo</label>
+  <%= f.submit class: "rounded-full bg-sarah-calm px-5 py-2.5 text-sm text-white" %>
+<% end %>

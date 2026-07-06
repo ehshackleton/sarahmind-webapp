@@ -7,6 +7,7 @@
     <%= portal_nav_link "Pacientes", portal_patients_path, controller_matches: %w[portal/patients portal/clinical_notes] %>
     <%= portal_nav_link "Agenda", portal_therapy_sessions_path, controller_matches: %w[portal/therapy_sessions] %>
     <%= portal_nav_link "Artículos", portal_articles_path, controller_matches: %w[portal/articles] %>
+    <%= portal_nav_link "Contenido", portal_editorial_pages_path, controller_matches: %w[portal/editorial_pages portal/external_publications portal/help_resources portal/external_courses portal/contact_messages] %>
     <% if current_user.role_system_admin? %>
       <span class="inline-flex flex-wrap items-center gap-1" title="Auditoría y documentación relacionada">
         <%= portal_nav_link "Auditoría", portal_audit_events_path, controller_matches: %w[portal/audit_events], actions: "index" %>

@@ -64,5 +64,6 @@ end
 
 gem "devise", "~> 5.0"
 gem "pundit", "~> 2.5"
+gem "rack-attack", "~> 6.7"
 gem "google-apis-calendar_v3", "~> 0.53"
 gem "googleauth", "~> 1.14"

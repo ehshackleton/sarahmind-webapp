@@ -1,0 +1,5 @@
+<% content_for :title, @page&.seo_title || "Términos de uso | SarahMind" %>
+<% content_for :meta_description, @page&.seo_description %>
+<% content_for :canonical, terms_url %>
+
+<%= render "public/editorial_page", page: @page %>

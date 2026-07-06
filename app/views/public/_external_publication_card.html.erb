@@ -1,0 +1,18 @@
+<article class="sarah-card-modern p-6">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-sarah-muted">
+    <% if publication.publication_date.present? %>
+      <time datetime="<%= publication.publication_date.iso8601 %>">
+        <%= l(publication.publication_date, format: :long) %>
+      </time>
+    <% end %>
+    <span class="text-sarah-border">·</span>
+    <span><%= publication.source_name %></span>
+  </div>
+  <h2 class="mt-3 text-lg font-semibold leading-snug text-sarah-ink"><%= publication.title %></h2>
+  <p class="mt-2 text-sm leading-relaxed text-sarah-muted"><%= publication.summary %></p>
+  <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-sarah-border/60 pt-4">
+    <%= external_link_to "Leer en #{publication.source_name}", publication.source_url,
+      class: "inline-flex text-sm font-medium text-sarah-calm hover:underline" %>
+    <%= external_link_badge %>
+  </div>
+</article>

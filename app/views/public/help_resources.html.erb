@@ -1,0 +1,26 @@
+<% content_for :title, "Recursos de ayuda | SarahMind" %>
+<% content_for :meta_description, "Directorio de canales institucionales, jurídicos y comunitarios de apoyo." %>
+<% content_for :canonical, help_resources_url %>
+
+<%= render "shared/page_hero",
+  eyebrow: "Directorio",
+  title: "Recursos de ayuda",
+  lead: "Este directorio reúne canales externos de orientación, denuncia y apoyo. SarahMind no administra estos servicios ni controla sus tiempos de respuesta. En una emergencia o situación de riesgo inmediato, utiliza los servicios oficiales de emergencia disponibles en tu país." %>
+
+<% if @resources.any? %>
+  <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <% @resources.each_with_index do |resource, index| %>
+      <div class="sarah-reveal" data-controller="reveal" style="transition-delay: <%= index * 60 %>ms">
+        <%= render "public/help_resource_card", resource: resource %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <section class="sarah-glass-panel sarah-page-shell mt-8">
+    <p class="text-sm text-sarah-muted">No hay recursos disponibles en este momento.</p>
+  </section>
+<% end %>
+
+<div class="mt-8">
+  <%= render "shared/emergency_banner" %>
+</div>

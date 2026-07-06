@@ -1,0 +1,16 @@
+<%= form_with(model: [ :portal, course ], class: "space-y-4") do |f| %>
+  <% if course.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"><%= course.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <%= f.text_field :title, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :provider, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_area :description, rows: 4, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :cost_label, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.url_field :external_url, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :format, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :audience, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_area :disclaimer, rows: 2, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.datetime_field :reviewed_at, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <label class="flex items-center gap-2 text-sm"><%= f.check_box :is_active %> Activo</label>
+  <%= f.submit class: "rounded-full bg-sarah-calm px-5 py-2.5 text-sm text-white" %>
+<% end %>

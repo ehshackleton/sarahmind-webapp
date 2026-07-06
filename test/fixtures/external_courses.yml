@@ -1,0 +1,11 @@
+active_course:
+  title: Curso de prueba
+  provider: Proveedor Test
+  description: Descripción del curso externo de prueba.
+  cost_label: Gratuito
+  external_url: https://example.com/curso
+  format: Online
+  audience: Público general
+  disclaimer: Sitio externo
+  is_active: true
+  reviewed_at: <%= 1.day.ago.to_fs(:db) %>

@@ -1,0 +1,23 @@
+<% variant = local_assigns.fetch(:variant, :desktop) %>
+<% portal_path = user_signed_in? && current_user.backoffice_role? ? portal_root_path : new_user_session_path %>
+<% portal_label = user_signed_in? && current_user.backoffice_role? ? "Portal clínico" : "Portal de usuario" %>
+
+<% if user_signed_in? %>
+  <% if variant == :drawer %>
+    <% if current_user.backoffice_role? %>
+      <%= link_to portal_label, portal_path, class: "sarah-interactive-press block w-full rounded-full bg-sarah-sand px-4 py-2.5 text-center text-sm font-semibold text-sarah-ink hover:bg-sarah-accent/20" %>
+    <% end %>
+    <%= button_to "Cerrar sesión", destroy_user_session_path, method: :delete, class: "mt-2 w-full rounded-xl border border-sarah-border px-4 py-2.5 text-center text-sm font-medium text-sarah-muted hover:bg-sarah-surface" %>
+  <% else %>
+    <% if current_user.backoffice_role? %>
+      <%= link_to portal_label, portal_path, class: "sarah-interactive-press inline-flex shrink-0 items-center justify-center rounded-full bg-sarah-sand px-4 py-2 text-sm font-semibold text-sarah-ink shadow-sm hover:bg-sarah-accent/20" %>
+    <% end %>
+    <%= button_to "Cerrar sesión", destroy_user_session_path, method: :delete, form: { class: "inline" }, class: "text-sm text-sarah-muted hover:text-sarah-ink" %>
+  <% end %>
+<% else %>
+  <% if variant == :drawer %>
+    <%= link_to portal_label, portal_path, class: "sarah-interactive-press block w-full rounded-full bg-sarah-calm px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-sarah-calm/90" %>
+  <% else %>
+    <%= link_to portal_label, portal_path, class: "sarah-interactive-press inline-flex shrink-0 items-center justify-center rounded-full bg-sarah-calm px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sarah-calm/90" %>
+  <% end %>
+<% end %>

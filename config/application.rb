@@ -27,5 +27,7 @@ module App
     config.i18n.default_locale = :es
     config.i18n.available_locales = %i[es en]
     config.i18n.fallbacks = [ :en ]
+
+    config.middleware.use Rack::Attack
   end
 end

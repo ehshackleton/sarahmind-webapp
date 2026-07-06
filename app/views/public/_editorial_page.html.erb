@@ -1,0 +1,26 @@
+<% if page.present? %>
+  <%= render "shared/page_hero", title: page.title, lead: page.lead %>
+
+  <section class="sarah-glass-panel sarah-page-shell mt-8">
+    <div class="space-y-8">
+      <%= render_editorial_sections(page) %>
+    </div>
+
+    <% if local_assigns[:cta_path] %>
+      <div class="mt-10 border-t border-sarah-border/70 pt-8">
+        <%= link_to local_assigns.fetch(:cta_label, "Solicitar orientación"), local_assigns[:cta_path],
+          class: "sarah-interactive-press inline-flex items-center justify-center rounded-full bg-sarah-calm px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-sarah-calm/90" %>
+      </div>
+    <% end %>
+  </section>
+
+  <% if page.emergency_banner? %>
+    <div class="mt-8">
+      <%= render "shared/emergency_banner" %>
+    </div>
+  <% end %>
+<% else %>
+  <section class="sarah-glass-panel sarah-page-shell">
+    <p class="text-sarah-muted">Contenido no disponible en este momento.</p>
+  </section>
+<% end %>

@@ -1,0 +1,5 @@
+<% content_for :title, @page&.seo_title || "Tipos de intervención específica | SarahMind" %>
+<% content_for :meta_description, @page&.seo_description %>
+<% content_for :canonical, interventions_url %>
+
+<%= render "public/editorial_page", page: @page, cta_path: treatments_path, cta_label: "Conoce los tratamientos y acompañamiento" %>

@@ -1,0 +1,20 @@
+<% content_for :title, "Cursos externos — Portal" %>
+<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm">
+  <header class="flex justify-between gap-3 border-b border-sarah-border/80 pb-5">
+    <h1 class="font-serif text-2xl font-semibold">Cursos externos</h1>
+    <%= link_to "Nuevo", new_portal_external_course_path, class: "rounded-full bg-sarah-calm px-4 py-2 text-sm text-white" %>
+  </header>
+  <%= link_to "← Páginas editoriales", portal_editorial_pages_path, class: "mt-4 inline-block text-sm text-sarah-calm hover:underline" %>
+  <div class="mt-6 space-y-3">
+    <% @courses.each do |course| %>
+      <article class="rounded-xl border border-sarah-border p-4">
+        <h2 class="font-medium"><%= course.title %></h2>
+        <p class="text-sm text-sarah-muted"><%= course.provider %> · <%= course.is_active? ? "Activo" : "Inactivo" %></p>
+        <div class="mt-2 flex gap-3 text-sm">
+          <%= link_to "Ver", portal_external_course_path(course), class: "text-sarah-calm hover:underline" %>
+          <%= link_to "Editar", edit_portal_external_course_path(course), class: "text-sarah-calm hover:underline" %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

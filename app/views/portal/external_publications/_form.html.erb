@@ -1,0 +1,14 @@
+<%= form_with(model: [ :portal, publication ], class: "space-y-4") do |f| %>
+  <% if publication.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"><%= publication.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <%= f.text_field :title, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :source_name, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.url_field :source_url, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.date_field :publication_date, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_area :summary, rows: 3, maxlength: 280, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.text_field :category, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.select :status, ExternalPublication.statuses.keys, {}, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.datetime_field :published_at, class: "w-full rounded-xl border px-3 py-2.5" %>
+  <%= f.submit class: "rounded-full bg-sarah-calm px-5 py-2.5 text-sm text-white" %>
+<% end %>

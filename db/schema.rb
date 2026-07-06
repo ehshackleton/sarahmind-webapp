@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_05_09_013001) do
+ActiveRecord::Schema[7.2].define(version: 2026_07_05_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -94,6 +94,87 @@ ActiveRecord::Schema[7.2].define(version: 2026_05_09_013001) do
     t.index ["professional_id"], name: "index_clinical_notes_on_professional_id"
   end
 
+  create_table "contact_messages", force: :cascade do |t|
+    t.string "name", limit: 100
+    t.string "email", null: false
+    t.string "phone"
+    t.string "reason", null: false
+    t.text "body", null: false
+    t.boolean "privacy_consent", default: false, null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_contact_messages_on_created_at"
+    t.index ["status"], name: "index_contact_messages_on_status"
+  end
+
+  create_table "editorial_pages", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "lead"
+    t.jsonb "sections", default: [], null: false
+    t.string "seo_title"
+    t.string "seo_description"
+    t.boolean "emergency_banner", default: false, null: false
+    t.string "status", default: "draft", null: false
+    t.datetime "published_at"
+    t.datetime "reviewed_at"
+    t.bigint "reviewer_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reviewer_id"], name: "index_editorial_pages_on_reviewer_id"
+    t.index ["slug"], name: "index_editorial_pages_on_slug", unique: true
+    t.index ["status"], name: "index_editorial_pages_on_status"
+  end
+
+  create_table "external_courses", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "provider", null: false
+    t.text "description", null: false
+    t.string "cost_label"
+    t.string "external_url", null: false
+    t.string "format"
+    t.string "audience"
+    t.text "disclaimer"
+    t.boolean "is_active", default: true, null: false
+    t.datetime "reviewed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["is_active"], name: "index_external_courses_on_is_active"
+  end
+
+  create_table "external_publications", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "source_name", null: false
+    t.string "source_url", null: false
+    t.date "publication_date"
+    t.string "summary", limit: 280, null: false
+    t.string "category"
+    t.string "status", default: "draft", null: false
+    t.datetime "published_at"
+    t.datetime "reviewed_at"
+    t.bigint "reviewer_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reviewer_id"], name: "index_external_publications_on_reviewer_id"
+    t.index ["status"], name: "index_external_publications_on_status"
+  end
+
+  create_table "help_resources", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "provider"
+    t.string "category", null: false
+    t.string "description", limit: 320, null: false
+    t.string "external_url", null: false
+    t.string "country_or_scope", default: "Chile"
+    t.string "emergency_level", default: "informativo", null: false
+    t.datetime "verified_at"
+    t.boolean "is_active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["is_active"], name: "index_help_resources_on_is_active"
+  end
+
   create_table "patients", force: :cascade do |t|
     t.string "full_name", null: false
     t.string "email"
@@ -144,6 +225,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_05_09_013001) do
   add_foreign_key "audit_events", "users", column: "actor_id"
   add_foreign_key "clinical_notes", "patients"
   add_foreign_key "clinical_notes", "users", column: "professional_id"
+  add_foreign_key "editorial_pages", "users", column: "reviewer_id"
+  add_foreign_key "external_publications", "users", column: "reviewer_id"
   add_foreign_key "patients", "users", column: "professional_id"
   add_foreign_key "therapy_sessions", "patients"
   add_foreign_key "therapy_sessions", "users", column: "professional_id"

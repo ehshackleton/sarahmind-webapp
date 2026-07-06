@@ -1,0 +1,14 @@
+<% content_for :title, "Mensajes de contacto — Portal" %>
+<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm">
+  <h1 class="font-serif text-2xl font-semibold">Mensajes de contacto</h1>
+  <%= link_to "← Páginas editoriales", portal_editorial_pages_path, class: "mt-4 inline-block text-sm text-sarah-calm hover:underline" %>
+  <div class="mt-6 space-y-3">
+    <% @messages.each do |message| %>
+      <article class="rounded-xl border border-sarah-border p-4">
+        <h2 class="font-medium"><%= message.email %></h2>
+        <p class="text-sm text-sarah-muted"><%= ContactMessage::REASONS[message.reason] %> · <%= message.status %> · <%= l(message.created_at, format: :short) %></p>
+        <%= link_to "Ver", portal_contact_message_path(message), class: "mt-2 inline-block text-sm text-sarah-calm hover:underline" %>
+      </article>
+    <% end %>
+  </div>
+</section>

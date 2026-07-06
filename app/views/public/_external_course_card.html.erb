@@ -1,0 +1,38 @@
+<article class="sarah-card-modern overflow-hidden">
+  <div class="bg-gradient-to-r from-sarah-calm/10 via-sarah-surface to-sarah-sand/40 px-6 py-5">
+    <span class="sarah-category-chip sarah-category-chip--institucional">Formación externa</span>
+    <h2 class="mt-3 text-xl font-semibold text-sarah-ink"><%= course.title %></h2>
+    <p class="mt-1 text-sm text-sarah-muted">Proveedor: <%= course.provider %></p>
+  </div>
+  <div class="p-6">
+    <p class="text-sm leading-relaxed text-sarah-muted"><%= course.description %></p>
+    <dl class="mt-5 grid gap-3 text-sm text-sarah-muted sm:grid-cols-2">
+      <% if course.format.present? %>
+        <div class="rounded-xl bg-sarah-surface/80 px-4 py-3">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-sarah-forest">Modalidad</dt>
+          <dd class="mt-1 font-medium text-sarah-ink"><%= course.format %></dd>
+        </div>
+      <% end %>
+      <% if course.cost_label.present? %>
+        <div class="rounded-xl bg-sarah-surface/80 px-4 py-3">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-sarah-forest">Costo</dt>
+          <dd class="mt-1 font-medium text-sarah-ink"><%= course.cost_label %></dd>
+        </div>
+      <% end %>
+      <% if course.audience.present? %>
+        <div class="rounded-xl bg-sarah-surface/80 px-4 py-3 sm:col-span-2">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-sarah-forest">Público</dt>
+          <dd class="mt-1 font-medium text-sarah-ink"><%= course.audience %></dd>
+        </div>
+      <% end %>
+    </dl>
+    <% if course.disclaimer.present? %>
+      <p class="mt-4 rounded-xl border border-sarah-border bg-sarah-surface/50 px-4 py-3 text-xs leading-relaxed text-sarah-muted"><%= course.disclaimer %></p>
+    <% end %>
+    <div class="mt-6 flex flex-wrap items-center gap-2">
+      <%= external_link_to "Ver información del curso", course.external_url,
+        class: "sarah-interactive-press inline-flex items-center justify-center rounded-full bg-sarah-calm px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-sarah-calm/90" %>
+      <%= external_link_badge %>
+    </div>
+  </div>
+</article>

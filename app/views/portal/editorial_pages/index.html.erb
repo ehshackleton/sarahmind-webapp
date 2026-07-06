@@ -1,0 +1,48 @@
+<% content_for :title, "Páginas editoriales — Espacio clínico — SarahMind" %>
+
+<section class="rounded-2xl border border-sarah-border bg-white/90 p-8 shadow-sm md:p-10">
+  <header class="flex flex-wrap items-center justify-between gap-3 border-b border-sarah-border/80 pb-5">
+    <div>
+      <h1 class="font-serif text-2xl font-semibold text-sarah-ink md:text-3xl">Páginas editoriales</h1>
+      <p class="mt-1 text-sm text-sarah-muted">Gestiona textos del sitio público.</p>
+    </div>
+    <%= link_to "Nueva página", new_portal_editorial_page_path, class: "rounded-full bg-sarah-calm px-4 py-2 text-sm font-medium text-white" %>
+  </header>
+
+  <div class="mt-4 flex flex-wrap gap-2 text-sm">
+    <%= link_to "Noticias externas", portal_external_publications_path, class: "text-sarah-calm hover:underline" %>
+    <%= link_to "Recursos de ayuda", portal_help_resources_path, class: "text-sarah-calm hover:underline" %>
+    <%= link_to "Cursos externos", portal_external_courses_path, class: "text-sarah-calm hover:underline" %>
+    <%= link_to "Mensajes de contacto", portal_contact_messages_path, class: "text-sarah-calm hover:underline" %>
+  </div>
+
+  <% if @pages.any? %>
+    <div class="mt-6 overflow-x-auto rounded-xl border border-sarah-border/70">
+      <table class="min-w-full divide-y divide-sarah-border/70 text-sm">
+        <thead class="bg-sarah-surface/70 text-left text-xs uppercase tracking-wide text-sarah-muted">
+          <tr>
+            <th class="px-4 py-3">Título</th>
+            <th class="px-4 py-3">Slug</th>
+            <th class="px-4 py-3">Estado</th>
+            <th class="px-4 py-3 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-sarah-border/60 bg-white">
+          <% @pages.each do |page| %>
+            <tr>
+              <td class="px-4 py-3 font-medium"><%= page.title %></td>
+              <td class="px-4 py-3 text-sarah-muted"><%= page.slug %></td>
+              <td class="px-4 py-3 text-sarah-muted"><%= page.status.humanize %></td>
+              <td class="px-4 py-3 text-right">
+                <%= link_to "Ver", portal_editorial_page_path(page), class: "text-sarah-calm hover:underline" %>
+                <%= link_to "Editar", edit_portal_editorial_page_path(page), class: "ml-2 text-sarah-calm hover:underline" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="mt-6 text-sm text-sarah-muted">No hay páginas editoriales.</p>
+  <% end %>
+</section>
