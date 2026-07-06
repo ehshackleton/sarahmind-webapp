@@ -61,6 +61,9 @@ jobs:
 
             docker compose -f docker-compose.production.yml --env-file .env.production ps
 
+            docker compose -f docker-compose.production.yml --env-file .env.production \
+              exec -T web bin/rails runner "load Rails.root.join('db/seeds/public_content.rb')"
+
             APP_HOST="$(grep -E '^APP_HOST=' .env.production | cut -d= -f2- | tr -d '"' || true)"
             APP_HOST="${APP_HOST:-sarahmind.cl}"
             curl -fsS "https://${APP_HOST}/up"
