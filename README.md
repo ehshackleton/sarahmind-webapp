@@ -41,7 +41,11 @@ Variables de base de datos para el servicio `web` están definidas en `docker-co
 
 El servicio `web` monta un volumen dedicado para `node_modules`, así los binarios de **esbuild** y **Tailwind** corresponden a Linux dentro del contenedor (evita errores si en el Mac también tienes `npm install`).
 
+Al arrancar, `bin/docker-dev` compila CSS y JS antes de levantar Rails. Si cambias `app/javascript` o `application.tailwind.css` con el contenedor ya corriendo, recompila dentro del contenedor: `docker compose exec web npm run build:css && docker compose exec web npm run build` (o reinicia con `docker compose restart web` para volver a compilar al inicio).
+
 Tras cambiar `Gemfile` o `Gemfile.lock`, vuelve a construir la imagen: `docker compose build web`.
+
+Desde otro dispositivo en la misma red LAN puedes probar con la IP de tu máquina, por ejemplo `http://10.10.10.100:3000` (el puerto `3000` escucha en todas las interfaces).
 
 ## Validación local (checklist)
 

@@ -1,0 +1,5 @@
+#!/bin/bash -e
+
+npm run build:css
+npm run build
+exec bin/rails server -b 0.0.0.0

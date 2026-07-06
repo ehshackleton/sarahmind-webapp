@@ -26,6 +26,7 @@ services:
       DATABASE_PASSWORD: postgres
       DATABASE_NAME: sarahmind_development
       RAILS_ENV: development
+    command: ["bin/docker-dev"]
     depends_on:
       - db
 
