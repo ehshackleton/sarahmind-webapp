@@ -1,0 +1,16 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "c4d3e8a6ffdcac768de82bf1dfda36e4d191929926f8f38e5ada987fb2f8d656",
+      "note": "Role updates are restricted to authorized admins via Pundit in Portal::UsersController."
+    },
+    {
+      "warning_type": "Unmaintained Dependency",
+      "warning_code": 120,
+      "fingerprint": "21ab0fe00fdd5899ffc405cff75aadb91b805ee996a614f7e27b08a287e9062d",
+      "note": "Rails 7.2 upgrade tracked separately; EOL notice is informational."
+    }
+  ]
+}
