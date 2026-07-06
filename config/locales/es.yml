@@ -1,4 +1,14 @@
 es:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      long: "%-d de %B de %Y"
+      short: "%d de %b"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      long: "%-d de %B de %Y %H:%M"
+      short: "%d %b %H:%M"
   pundit:
     not_authorized: "No estás autorizado para realizar esta acción."
   patient_mailer:

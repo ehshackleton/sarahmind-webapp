@@ -2,10 +2,10 @@ services:
   db:
     image: postgres:16
     restart: unless-stopped
+    env_file:
+      - .env.production
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-sarahmind}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
-      POSTGRES_DB: ${DATABASE_NAME:-sarahmind_production}
+      POSTGRES_DB: sarahmind_production
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -26,14 +26,6 @@ services:
     environment:
       RAILS_ENV: production
       PORT: 3000
-      DATABASE_HOST: ${DATABASE_HOST:-db}
-      DATABASE_USER: ${DATABASE_USER:-sarahmind}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD in .env.production}
-      DATABASE_NAME: ${DATABASE_NAME:-sarahmind_production}
-      APP_HOST: ${APP_HOST:-sarahmind.cl}
-      APP_URL_PROTOCOL: ${APP_URL_PROTOCOL:-https}
-      RAILS_LOG_LEVEL: ${RAILS_LOG_LEVEL:-info}
-      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set SECRET_KEY_BASE in .env.production}
     depends_on:
       db:
         condition: service_healthy
