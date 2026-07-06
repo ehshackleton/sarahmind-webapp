@@ -89,16 +89,14 @@
   }
 
   .sarah-nav-drawer {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    visibility: hidden;
-    pointer-events: none;
+    display: none;
   }
 
   .sarah-nav-drawer.sarah-nav-drawer-open {
-    visibility: visible;
-    pointer-events: auto;
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
   }
 
   .sarah-nav-drawer.sarah-nav-drawer-open .sarah-nav-overlay {
@@ -107,6 +105,12 @@
 
   .sarah-nav-drawer.sarah-nav-drawer-open .sarah-nav-panel {
     transform: translateX(0);
+  }
+
+  @media (min-width: 1280px) {
+    .sarah-nav-drawer {
+      display: none !important;
+    }
   }
 
   /* Barra de navegación Turbo (discreta) */
@@ -362,7 +366,12 @@
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
+    pointer-events: none;
     transition: opacity 250ms ease-out;
+  }
+
+  .sarah-nav-drawer-open .sarah-nav-overlay {
+    pointer-events: auto;
   }
 
   .sarah-nav-panel {
@@ -379,7 +388,12 @@
     background: color-mix(in oklab, white 92%, var(--color-sarah-surface));
     box-shadow: -8px 0 32px -8px rgb(28 39 56 / 0.12);
     transform: translateX(100%);
+    pointer-events: none;
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sarah-nav-drawer-open .sarah-nav-panel {
+    pointer-events: auto;
   }
 
   .sarah-category-chip {
